@@ -1,53 +1,45 @@
-# 🎲 Dice Simulator v2
+# 🎲 Dice Simulator v3
 
-A beautifully redesigned dice rolling app built with Python + Tkinter.
+Based on v1 (Advanced Edition) — same logic, new two-column layout.
 
-## What's new in v2
+## What's new in v3
 
-### Visual overhaul
-- **Warm gold accent palette** — replaces the purple of v1 for a premium casino/tabletop feel
-- **Glowing dice** — each die has a soft ambient halo drawn around it
-- **Top accent stripe** — a thin gold bar crowns the header for polish
-- **Wider window** (620×900) with more breathing room between sections
-- **True card sections** — notation and dice display sit in distinct elevated cards
-- **Rounded histogram bars** — bars have oval caps for a modern chart look
-- **Cleaner typography hierarchy** — section labels, hints, and values are better scaled
+**Split-screen layout** — Window is now 900×560 (landscape) instead of 560×880 (portrait).
 
-### UX improvements
-- **Smoother roll animation** — 16 steps at 42 ms (vs 12 steps at 55 ms in v1)
-- **Slimmer toolbar** — icon-only Sound and Color buttons reduce header clutter
-- **Spacious stat cards** — larger value numbers (size 16) for at-a-glance reading
-- **Improved history lines** — values spaced as `[ 3 + 5 + 2 ]` for readability
-- **Section separators** — subtle 1 px lines divide major UI zones
+| LEFT column | RIGHT column |
+|---|---|
+| Dice notation input | Roll distribution histogram |
+| Quick die buttons (d4–d20) | Roll history list |
+| Presets | Reset / Clear controls |
+| Dice display + animation | |
+| Roll button | |
+| Statistics (Rolls, High, Low, Avg) | |
 
-### Technical
-- Separate settings file (`~/.dice_simulator_v2_data.json`) so v1 and v2 can coexist
-- `_lighten_hex()` helper gives polygon dice faces a subtle filled background
-- Better canvas-based rounded-rect drawing utilities
+Everything fits on one screen — no scrolling needed.
 
 ## Requirements
 
 - Python 3.8+
-- Tkinter (included with standard Python on Windows/macOS; on Linux: `sudo apt install python3-tk`)
+- Tkinter (included with Python on Windows/macOS; Linux: `sudo apt install python3-tk`)
 
 ## Run
 
 ```bash
-python dice_simulator_v2.py
+python dice_simulator_v3.py
 ```
 
-## Features
+## Features (all from v1, preserved)
 
 | Feature | Details |
 |---|---|
 | Dice notation | `NdX` or `NdX±M` · d4 d6 d8 d10 d12 d20 |
-| Quick buttons | One-click `d4` through `d20` |
+| Quick buttons | One-click d4–d20 |
 | Presets | Save named roll configs |
-| Animation | 16-frame shuffle before final result |
+| Animation | 12-frame shuffle before result |
 | Confetti | Triggers on doubles or all-max rolls |
 | Statistics | Rolls, highest, lowest, average |
 | Histogram | Live distribution of all roll totals |
-| History | Last 20 rolls with notation & breakdown |
+| History | Last 20 rolls with full breakdown |
 | Theme | Dark / Light toggle |
 | Dice color | Custom color picker |
 | Sound | Toggleable bell feedback |
